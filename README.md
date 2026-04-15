@@ -1,16 +1,24 @@
-## Hi there 👋
+# Hi there
 
-<!--
-**senjayk/senjayk** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I am a graduate student majoring in Computer Science and Engineering.  
+I focus on the intersection of **music, interaction, and hardware prototyping**.
 
-Here are some ideas to get you started:
+## 🛠 Skills & Tools
+- **Languages:** Python, Java, C++, JavaScript
+- **Hardware:** Arduino (Uno R4 WiFi), Sensor Integration
+- **Interests:** Digital Signal Processing (DSP), Music Technology, Physical Computing
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 🚀 Projects & Research
+
+
+## 🎓 Academic Activities
+- Presented at a domestic conference (March 2026).
+- Working as a Teaching Assistant (TA) for undergraduate CS courses.
+
+## 🌏 Languages
+- **Japanese:** Native
+- **Korean:** Conversational
+- **English:** Learning (Currently focusing on technical communication)
+
+---
+*This profile is a collection of my technical notes and academic progress.*
