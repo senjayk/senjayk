@@ -2,7 +2,6 @@
 
 I am a graduate student majoring in Computer Science and Engineering.  
 I focus on the intersection of **music, interaction, and hardware prototyping**.  
-This profile is primarily used as a repository for my past projects and code archives.
 
 ## 🛠 Skills & Tools
 - **Languages:** Python, Java, C++, JavaScript
