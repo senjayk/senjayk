@@ -1,9 +1,9 @@
-[README.md](https://github.com/user-attachments/files/35515370/README.md)**English** | [日本語](README.ja.md)
+**English** | [日本語](README.ja.md)
 
 # Hi there 👋
 
 I'm a first-year master's student in computer science, focusing on **Kansei engineering and HCI**.
-I build **systems that sense and estimate a person's state, and change their experience in real time** — at the intersection of music, emotion, the senses (hearing × taste), and hardware prototyping.
+I build **systems that sense and estimate a person's state, and change their experience in real time** — at the intersection of music, emotion, the senses (hearing × taste), across both software and hardware.
 
 > This page summarizes my research. Most code is not public; details are in my portfolio.
 
