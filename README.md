@@ -84,8 +84,11 @@ A cup-type device that **enhances the perceived carbonation of a flat drink with
 
 1. **Prototype 1** (co-authored): Sound volume follows the distance measured by a distance sensor. All rating items were significantly higher with sound
 2. **Problem**: Tilting the cup points the distance sensor downward, making measurements unstable
-3. **Prototype 2** (my own, end to end): Added an IMU (MPU-6050) and redesigned the audio control. Evaluated with 17 participants in 3 conditions
-4. **Result**: No significant difference in the three carbonation items, but motion-linked sound felt significantly more **natural** than loud fixed-volume sound. The added value of pitch is not confirmed yet; an improved version is in progress
+3. **Prototype 2** (my own, end to end): Added an IMU (MPU-6050) and redesigned the audio control; evaluated in two experiments
+4. **Experiment 1**: 15 participants, 3 conditions (feedback sound / fixed loud / fixed medium volume)
+5. **Result**: Feedback sound significantly improved "refreshing" over the medium volume; no significant differences in the other carbonation items. Motion-linked sound, however, felt significantly more **natural** than fixed-volume sound
+6. **Experiment 2**: Simulated the muffled sound of carbonated water in the mouth by lowering the pitch. 17 participants, 3 conditions (volume + pitch control / volume-only control / fixed loud)
+7. **Result**: No significant differences in the carbonation items. Controlled sound felt significantly more **natural** than fixed loud sound
 
 **Tech**: Arduino (UNO R4 WiFi), HC-SR04, MPU-6050, C++, OpenAL, WiFi
 </details>
