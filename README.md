@@ -77,7 +77,7 @@ A **lightweight, real-time method** to estimate the emotion of Japanese text on 
 - **Tech**: Python, text-embedding-3-small, GoEmotions / NRC-VAD / WRIME
 <br>
 
-## 🥤 Cup-type Device to Augment Carbonation　`2025.8 – ongoing`
+## 🥤 Cup-type Device to Augment Carbonation　`2025.8 – 2026.11`
 A cup-type device that **enhances the perceived carbonation of a flat drink with carbonation sounds** played as feedback.
 
 <p>
