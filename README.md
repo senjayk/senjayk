@@ -34,7 +34,7 @@ flowchart LR
         A --> C
     end
     subgraph S["Sensors → sound → taste experience"]
-        D["🥤 Carbonation-enhancing cup<br/>2025.8–"]
+        D["🥤 Carbonation-enhancing cup<br/>2025.8–2026.11"]
     end
 ```
 
