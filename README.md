@@ -117,9 +117,9 @@ Research code is not public, but I do share code from coursework and my study-ab
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/senjayk/genetic-algorithm-assignments">🧬 Genetic Algorithm Coursework</a></h3>
+      <a href="https://github.com/senjayk/genetic-algorithm-assignments"><img src="https://raw.githubusercontent.com/senjayk/genetic-algorithm-assignments/main/images/ga_root.png" alt="ga_root"></a>
       <p>Evolutionary computing for optimization problems: <b>number partitioning</b>, the <b>traveling salesman problem (TSP)</b>, and <b>automated composition</b>.</p>
       <p><code>Python</code> <code>Jupyter Notebook</code></p>
-      <p><a href="https://github.com/senjayk/genetic-algorithm-assignments">→ Open the repository</a></p>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/senjayk/3d-x3dom-assignment">🧊 3D Graphics Exploration</a></h3>
