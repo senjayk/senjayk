@@ -45,11 +45,11 @@ flowchart LR
 ## 🎵 Interactive BGM Chatbot　`2025.4 – ongoing`
 A chatbot whose background music changes in real time with the impression of the chat text. Based on the "iso principle" in music therapy (music that matches one's emotion has psychological effects), I examine its effect on anxiety.
 
-<p>
-  <img src="images/bgm-flow.png" height="230" alt="BGM generation flow">
-  <img src="images/bgm-similarity.png" height="230" alt="Similarity to Hevner adjective groups for the input 'joyful'">
-  <img src="images/bgm-stai.png" height="230" alt="Change in STAI by condition (n=16)">
-</p>
+| ① How it works | ② Example output | ③ Result |
+| :---: | :---: | :---: |
+| <img src="images/bgm-flow.png" height="200" alt="BGM generation flow"> | <img src="images/bgm-similarity.png" height="200" alt="Similarity to impression groups for the input 'joyful'"> | <img src="images/bgm-stai.png" height="200" alt="Change in STAI by condition (n=16)"> |
+| From input text to generated music, including LLM-based emotion completion and key modulation | Similarity between the input "joyful" and the eight impression groups. The "happy" group is emphasized and the "sad" group is suppressed; these values set the BGM parameters | Change in anxiety before vs. after chatting (ΔSTAI; more negative = less anxiety). No significant difference between conditions (n = 16) |
+
 
 - **How it works**: Similarity between the embedding of the input text and Hevner's adjective groups determines the BGM parameters, and MIDI is generated in real time
 - **My extensions**: LLM-based emotion completion / chord-transition tendencies from music theory / key modulation when the input changes
@@ -61,10 +61,10 @@ A chatbot whose background music changes in real time with the impression of the
 ## 🧭 Text Emotion Estimation on a Valence–Arousal Plane　`2026.4 – 2026.7`
 A **lightweight, real-time method** to estimate the emotion of Japanese text on a Valence (pleasant–unpleasant) × Arousal plane. It is a building block for steering the chatbot toward a calmer state by tracking the user's emotion.
 
-<p>
-  <img src="images/va-method.png" height="230" alt="Proposed method">
-  <img src="images/va-k-correlation.png" height="230" alt="Correlation vs. k">
-</p>
+| ① Method | ② Correlation vs. k |
+| :---: | :---: |
+| <img src="images/va-method.png" height="230" alt="Proposed method"> | <img src="images/va-k-correlation.png" height="230" alt="Correlation vs. k"> |
+| Emotion is estimated by averaging the VA values of the top-k dictionary words closest to the input | As k grows, the correlation for Valence (solid blue) rises to about 0.7, while Arousal (solid red) stays near 0. The chosen k was 40 for Valence and 9 for Arousal |
 
 - **Method**: A small dictionary of 2,000 frequent words (NRC-VAD values + embeddings); the VA of an input is the average over its top-k nearest words
 - **Evaluation**: Correlation with human ratings from 10 participants on a 2D rating UI. Valence r = 0.733 (significant); Arousal r = 0.107 (not significant)
