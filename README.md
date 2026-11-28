@@ -1,22 +1,49 @@
-**English** | [日本語](README.ja.md)
+**English** | [日本語](README.md)
 
 # Hi there 👋
 
 I'm a first-year master's student in computer science, focusing on **Kansei engineering and HCI**.
-I build **systems that sense and estimate a person's state, and change their experience in real time** — at the intersection of music, emotion, the senses (hearing × taste), across both software and hardware.
+I build **systems that sense and estimate a person's state, and change their experience in real time**.
 
-> This page summarizes my research. Most code is not public; details are in my portfolio.
+I'm interested in interaction design around music, emotion, and the senses (hearing × taste), across both software and hardware.
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
+![C++](https://img.shields.io/badge/C++-00599C?logo=cplusplus&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Arduino](https://img.shields.io/badge/Arduino-00979D?logo=arduino&logoColor=white)
+![OpenAI API](https://img.shields.io/badge/OpenAI_API-412991?logo=openai&logoColor=white)
+
+| 🎤 Oral talks | 📄 Papers | 🧪 User studies | 🔧 Devices built |
+| :---: | :---: | :---: | :---: |
+| **3** | **1** (co-authored, peer-reviewed) | **3** (n = 16 / 10 / 17) | **2** |
+
+## 🗺 Research map
+
+My three projects share one theme: **capture a person's state, and change their experience in real time.**
+
+```mermaid
+flowchart LR
+    subgraph L["Language & emotion → music"]
+        A["🎵 Interactive BGM Chatbot<br/>2025.4–"]
+        B["🧭 Lightweight VA emotion estimation<br/>2026.4–7"]
+        C["🎯 Emotion-guided BGM control<br/>(next step)"]
+        A -->|"Matching emotion may also<br/>amplify negative feelings"| B
+        B -->|"Monitor the estimated VA<br/>and switch the BGM"| C
+        A --> C
+    end
+    subgraph S["Sensors → sound → taste experience"]
+        D["🥤 Carbonation-enhancing cup<br/>2025.8–"]
+    end
+```
 
 ## 🔬 Research
 
+> Research code is not public. Here I summarize what I built and how I evaluated it.
+
 ### 🎵 Interactive BGM Chatbot　`2025.4 – ongoing`
 A chatbot whose background music changes in real time with the impression of the chat text. Based on the "iso principle" in music therapy (music that matches one's emotion has psychological effects), I examine its effect on anxiety.
-
-- **How it works**: Similarity between the embedding of the input text and Hevner's adjective groups determines the BGM parameters, and MIDI is generated in real time
-- **My extensions**: LLM-based emotion completion / chord-transition tendencies from music theory / key modulation when the input changes
-- **Evaluation**: 16 participants, interactive BGM vs. constant BGM; change in state anxiety (STAI) before/after chatting. Anxiety decreased in both conditions with no significant difference between them; participants commented that it felt "comfortable and calming"
-- **Tech**: Python (FastAPI), JavaScript, mido, OpenAI API (text-embedding-3-small / gpt-4.1-mini)
-- ▶ [Demo video](https://youtu.be/dgbv-ngz_-w)
 
 <p>
   <img src="images/bgm-flow.png" height="230" alt="BGM generation flow">
@@ -24,25 +51,27 @@ A chatbot whose background music changes in real time with the impression of the
   <img src="images/bgm-stai.png" height="230" alt="Change in STAI by condition (n=16)">
 </p>
 
-### 🧭 Text Emotion Estimation on a Valence–Arousal Plane　`2026.4 – 2026.7`
-A **lightweight, real-time method** to estimate the emotion of Japanese text on a Valence (pleasant–unpleasant) × Arousal plane. It is a building block for steering the BGM chatbot toward a calmer state by tracking the user's emotion.
+- **How it works**: Similarity between the embedding of the input text and Hevner's adjective groups determines the BGM parameters, and MIDI is generated in real time
+- **My extensions**: LLM-based emotion completion / chord-transition tendencies from music theory / key modulation when the input changes
+- **Evaluation**: 16 participants, interactive vs. constant BGM. State anxiety (STAI) decreased in both conditions with no significant difference between them; participants said it felt "comfortable and calming" and "easy to talk"
+- **Tech**: Python (FastAPI), JavaScript, mido, OpenAI API (text-embedding-3-small / gpt-4.1-mini)
+- ▶ [Demo video](https://youtu.be/dgbv-ngz_-w)
 
-- **Method**: A small dictionary of 2,000 frequent words (NRC-VAD values + embeddings); the VA of an input is the average over its top-k nearest words
-- **Evaluation**: Correlation with human ratings from 10 students on a 2D rating UI. Valence r = 0.733 (significant); Arousal r = 0.107 (not significant — human ratings themselves varied a lot, so the evaluation design needs rethinking)
-- **Tech**: Python, text-embedding-3-small, GoEmotions / NRC-VAD / WRIME
+### 🧭 Text Emotion Estimation on a Valence–Arousal Plane　`2026.4 – 2026.7`
+A **lightweight, real-time method** to estimate the emotion of Japanese text on a Valence (pleasant–unpleasant) × Arousal plane. It is a building block for steering the chatbot toward a calmer state by tracking the user's emotion.
 
 <p>
   <img src="images/va-method.png" height="230" alt="Proposed method">
   <img src="images/va-k-correlation.png" height="230" alt="Correlation vs. k">
 </p>
 
-### 🥤 Cup-type Device to Augment Carbonation　`2025.8 – ongoing`
-A cup-type device that **enhances the perceived carbonation of a flat drink with carbonation sounds**, played as feedback.
+- **Method**: A small dictionary of 2,000 frequent words (NRC-VAD values + embeddings); the VA of an input is the average over its top-k nearest words
+- **Evaluation**: Correlation with human ratings from 10 participants on a 2D rating UI. Valence r = 0.733 (significant); Arousal r = 0.107 (not significant)
+- **Takeaway**: Human ratings of Arousal varied a lot, so the evaluation design is the next thing to rethink
+- **Tech**: Python, text-embedding-3-small, GoEmotions / NRC-VAD / WRIME
 
-- **Prototype 1** (co-authored): Sound volume follows the distance measured by a distance sensor. All rating items were significantly higher with sound
-- **Prototype 2** (my own): Since tilting the cup made the distance sensor unstable, I added an IMU and redesigned the audio control. In a 17-participant, 3-condition study, carbonation items showed no significant difference, but motion-linked sound felt more **natural** than loud fixed-volume sound
-- **My role**: Prototype 2 end to end (design, implementation, experiment, analysis)
-- **Tech**: Arduino (UNO R4 WiFi), HC-SR04, MPU-6050, C++, OpenAL, WiFi
+### 🥤 Cup-type Device to Augment Carbonation　`2025.8 – ongoing`
+A cup-type device that **enhances the perceived carbonation of a flat drink with carbonation sounds** played as feedback.
 
 <p>
   <img src="images/carbonation-prototype.jpg" height="260" alt="Prototype">
@@ -50,32 +79,72 @@ A cup-type device that **enhances the perceived carbonation of a flat drink with
 </p>
 <img src="images/carbonation-pipeline.png" width="720" alt="System pipeline">
 
+<details>
+<summary><b>See the story: Prototype 1 → problem → Prototype 2</b></summary>
+
+1. **Prototype 1** (co-authored): Sound volume follows the distance measured by a distance sensor. All rating items were significantly higher with sound
+2. **Problem**: Tilting the cup points the distance sensor downward, making measurements unstable
+3. **Prototype 2** (my own, end to end): Added an IMU (MPU-6050) and redesigned the audio control. Evaluated with 17 participants in 3 conditions
+4. **Result**: No significant difference in the three carbonation items, but motion-linked sound felt significantly more **natural** than loud fixed-volume sound. The added value of pitch is not confirmed yet; an improved version is in progress
+
+**Tech**: Arduino (UNO R4 WiFi), HC-SR04, MPU-6050, C++, OpenAL, WiFi
+</details>
+
+## 💻 Code
+
+Research code is not public, but I do share code from coursework and my study-abroad program. Click an image or a title to open the repository.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/senjayk/singapore-study-abroad-projects">🇸🇬 Singapore Short-term Exchange</a></h3>
+      <a href="https://github.com/senjayk/singapore-study-abroad-projects"><img src="https://raw.githubusercontent.com/senjayk/singapore-study-abroad-projects/main/images/index.png" alt="Home screen"></a>
+      <a href="https://github.com/senjayk/singapore-study-abroad-projects"><img src="https://raw.githubusercontent.com/senjayk/singapore-study-abroad-projects/main/images/translate.png" alt="Translation screen"></a>
+      <p>A multi-function app built during the exchange program, with <b>algorithmic music composition</b> and a <b>real-time translation</b> engine.</p>
+      <p><code>HTML</code> <code>JavaScript</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/senjayk/hci-java-assignments">🎮 HCI Programming Collection</a></h3>
+      <a href="https://github.com/senjayk/hci-java-assignments"><img src="https://raw.githubusercontent.com/senjayk/hci-java-assignments/main/images/amidakuji.png" alt="Amidakuji"></a>
+      <p>Visual interface and interaction design projects: <b>Amidakuji (Ghost Leg)</b>, <b>Treasure Hunt</b>, and interactive GUI tools.</p>
+      <p><code>Java</code> <code>JavaFX</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/senjayk/genetic-algorithm-assignments">🧬 Genetic Algorithm Coursework</a></h3>
+      <p>Evolutionary computing for optimization problems: <b>number partitioning</b>, the <b>traveling salesman problem (TSP)</b>, and <b>automated composition</b>.</p>
+      <p><code>Python</code> <code>Jupyter Notebook</code></p>
+      <p><a href="https://github.com/senjayk/genetic-algorithm-assignments">→ Open the repository</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/senjayk/3d-x3dom-assignment">🧊 3D Graphics Exploration</a></h3>
+      <a href="https://github.com/senjayk/3d-x3dom-assignment"><img src="https://raw.githubusercontent.com/senjayk/3d-x3dom-assignment/main/images/3d.gif" alt="3D animation"></a>
+      <p>Interactive 3D environments and movement logic: <b>X3DOM</b> animation, <b>collision detection</b>, and spatial layout.</p>
+      <p><code>X3DOM</code> <code>JavaScript</code></p>
+    </td>
+  </tr>
+</table>
+
+## 🧭 Timeline
+
+| When | What |
+| :-- | :-- |
+| 2025.4 | Started the interactive BGM chatbot research |
+| 2025.8 | Started the carbonation device research (prototype 1 → 2) |
+| 2026.3 | Oral talk at the JSKE Spring Conference (BGM chatbot and anxiety) |
+| 2026.4–7 | Developed lightweight 2D emotion estimation |
+| 2026 | Oral talks at the JSKE Annual Conference and a joint symposium / co-authored peer-reviewed paper at CISIM 2026 |
+| **Next** | **Emotion-guided control**: monitor the estimated emotion and switch the BGM |
+
 ## 🎤 Presentations & Publications
 
-- The Japan Society of Kansei Engineering, Spring Conference 2026 — oral presentation (interactive BGM and anxiety)
-- The Japan Society of Kansei Engineering, Annual Conference 2026 — oral presentation (lightweight 2D emotion estimation)
-- Joint symposium of Seimei Software / Kansei Kobo / Jitsuritsu-no-kai 2026 — oral presentation (carbonation sound feedback)
+- The Japan Society of Kansei Engineering (JSKE), Spring Conference 2026 — oral (interactive BGM and anxiety)
+- JSKE Annual Conference 2026 — oral (lightweight 2D emotion estimation)
+- Joint symposium of Seimei Software / Kansei Kobo / Jitsuritsu-no-kai 2026 — oral (carbonation sound feedback)
 - CISIM 2026 — co-authored, peer-reviewed full paper (carbonation device, prototype 1)
 
-## 🛠 Skills & Tools
+## 🌏 Languages & Other
 
-- **Languages:** Python, Java, C++, JavaScript
-- **Web / Audio:** FastAPI, mido (MIDI), OpenAL
-- **Hardware:** Arduino (UNO R4 WiFi), distance / IMU sensors
-- **AI / NLP:** OpenAI API (embeddings, LLM), text emotion estimation
-- **Interests:** Music Technology, Affective Computing, Sensory Augmentation, Physical Computing
-
-## 📚 Coursework & Other Projects
-
-- [Singapore Short-term Exchange Project](https://github.com/senjayk/singapore-study-abroad-projects) — algorithmic music composition & real-time translation app
-- [HCI Programming Collection](https://github.com/senjayk/hci-java-assignments) — Java / JavaFX (Amidakuji, Treasure Hunt, etc.)
-- [Genetic Algorithm Coursework](https://github.com/senjayk/genetic-algorithm-assignments) — number partitioning, TSP, automated composition (Python)
-- [3D Graphics Exploration](https://github.com/senjayk/3d-x3dom-assignment) — X3DOM animation and collision detection
-
-## 🌏 Languages
-
-Japanese (native) / Korean (conversational) / English (learning — working on technical communication)
-
-## 🎓 Other
-
+- Japanese (native) / Korean (conversational) / English (learning) / Chinese（learning）
 - Teaching Assistant for an undergraduate lab course
