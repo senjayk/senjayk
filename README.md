@@ -45,6 +45,11 @@ flowchart LR
 ## 🎵 Interactive BGM Chatbot　`2025.4 – ongoing`
 A chatbot whose background music changes in real time with the impression of the chat text. Based on the "iso principle" in music therapy (music that matches one's emotion has psychological effects), I examine its effect on anxiety.
 
+<a href="https://youtu.be/dgbv-ngz_-w"><img src="images/bgm-chat-ui.png" height="400" alt="BGM Chat Bot UI"></a>
+
+▶ [Demo video](https://youtu.be/dgbv-ngz_-w)
+<br><br>
+
 | ① How it works | ② Example output | ③ Result |
 | :---: | :---: | :---: |
 | <img src="images/bgm-flow.png" height="200" alt="BGM generation flow"> | <img src="images/bgm-similarity.png" height="200" alt="Similarity to impression groups for the input 'joyful'"> | <img src="images/bgm-stai.png" height="200" alt="Change in STAI by condition (n=16)"> |
@@ -55,7 +60,7 @@ A chatbot whose background music changes in real time with the impression of the
 - **My extensions**: LLM-based emotion completion / chord-transition tendencies from music theory / key modulation when the input changes
 - **Evaluation**: 16 participants, interactive vs. constant BGM. State anxiety (STAI) decreased in both conditions with no significant difference between them; participants said it felt "comfortable and calming" and "easy to talk"
 - **Tech**: Python (FastAPI), JavaScript, mido, OpenAI API (text-embedding-3-small / gpt-4.1-mini)
-- ▶ [Demo video](https://youtu.be/dgbv-ngz_-w)
+- 
 <br>
 
 ## 🧭 Text Emotion Estimation on a Valence–Arousal Plane　`2026.4 – 2026.7`
