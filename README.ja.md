@@ -36,6 +36,7 @@ flowchart LR
     subgraph S["センサ → 音 → 味覚体験"]
         D["🥤 炭酸感増強デバイス<br/>2025.8〜"]
     end
+```
 
 
 # 🔬 Research
