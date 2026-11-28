@@ -108,7 +108,9 @@ flowchart LR
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/senjayk/hci-java-assignments">🎮 HCI Programming Collection</a></h3>
-      <a href="https://github.com/senjayk/hci-java-assignments"><img src="https://raw.githubusercontent.com/senjayk/hci-java-assignments/main/images/amidakuji.png" alt="あみだくじ"></a>
+    　<p align="center">
+      <a href="https://github.com/senjayk/hci-java-assignments"><img src="https://raw.githubusercontent.com/senjayk/hci-java-assignments/main/images/amidakuji.png" alt="あみだくじ" width="300"></a>
+      </p>
       <p>ビジュアルなインタフェースとインタラクション設計の課題集。<b>あみだくじ</b>、<b>宝探し</b>、インタラクティブなGUIツールなど。</p>
       <p><code>Java</code> <code>JavaFX</code></p>
     </td>
