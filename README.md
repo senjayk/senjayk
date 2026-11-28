@@ -81,13 +81,13 @@ A cup-type device that **enhances the perceived carbonation of a flat drink with
 </p>
 <img src="images/carbonation-pipeline.png" width="720" alt="System pipeline">
 
-**Prototype 1** (co-authored): Sound volume follows the distance measured by a distance sensor. All rating items were significantly higher with sound
-**Problem**: Tilting the cup points the distance sensor downward, making measurements unstable
-**Prototype 2** (my own, end to end): Added an IMU (MPU-6050) and redesigned the audio control; evaluated in two experiments
-**Experiment 1**: 15 participants, 3 conditions (feedback sound / fixed loud / fixed medium volume)
-**Result**: Feedback sound significantly improved "refreshing" over the medium volume; no significant differences in the other carbonation items. Motion-linked sound, however, felt significantly more **natural** than fixed-volume sound
-**Experiment 2**: Simulated the muffled sound of carbonated water in the mouth by lowering the pitch. 17 participants, 3 conditions (volume + pitch control / volume-only control / fixed loud)
-**Result**: No significant differences in the carbonation items. Controlled sound felt significantly more **natural** than fixed loud sound
+**Prototype 1** (co-authored): Sound volume follows the distance measured by a distance sensor. All rating items were significantly higher with sound<br>
+**Problem**: Tilting the cup points the distance sensor downward, making measurements unstable<br><br>
+**Prototype 2** (my own, end to end): Added an IMU (MPU-6050) and redesigned the audio control; evaluated in two experiments<br>
+**Experiment 1**: 15 participants, 3 conditions (feedback sound / fixed loud / fixed medium volume)<br>
+**Result**: Feedback sound significantly improved "refreshing" over the medium volume; no significant differences in the other carbonation items. Motion-linked sound, however, felt significantly more **natural** than fixed-volume sound<br>
+**Experiment 2**: Simulated the muffled sound of carbonated water in the mouth by lowering the pitch. 17 participants, 3 conditions (volume + pitch control / volume-only control / fixed loud)<br>
+**Result**: No significant differences in the carbonation items. Controlled sound felt significantly more **natural** than fixed loud sound<br>
 
 **Tech**: Arduino (UNO R4 WiFi), HC-SR04, MPU-6050, C++, OpenAL, WiFi
 <br>
