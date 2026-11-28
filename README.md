@@ -81,19 +81,15 @@ A cup-type device that **enhances the perceived carbonation of a flat drink with
 </p>
 <img src="images/carbonation-pipeline.png" width="720" alt="System pipeline">
 
-<details>
-<summary><b>See the story: Prototype 1 → problem → Prototype 2</b></summary>
-
-1. **Prototype 1** (co-authored): Sound volume follows the distance measured by a distance sensor. All rating items were significantly higher with sound
-2. **Problem**: Tilting the cup points the distance sensor downward, making measurements unstable
-3. **Prototype 2** (my own, end to end): Added an IMU (MPU-6050) and redesigned the audio control; evaluated in two experiments
-4. **Experiment 1**: 15 participants, 3 conditions (feedback sound / fixed loud / fixed medium volume)
-5. **Result**: Feedback sound significantly improved "refreshing" over the medium volume; no significant differences in the other carbonation items. Motion-linked sound, however, felt significantly more **natural** than fixed-volume sound
-6. **Experiment 2**: Simulated the muffled sound of carbonated water in the mouth by lowering the pitch. 17 participants, 3 conditions (volume + pitch control / volume-only control / fixed loud)
-7. **Result**: No significant differences in the carbonation items. Controlled sound felt significantly more **natural** than fixed loud sound
+**Prototype 1** (co-authored): Sound volume follows the distance measured by a distance sensor. All rating items were significantly higher with sound
+**Problem**: Tilting the cup points the distance sensor downward, making measurements unstable
+**Prototype 2** (my own, end to end): Added an IMU (MPU-6050) and redesigned the audio control; evaluated in two experiments
+**Experiment 1**: 15 participants, 3 conditions (feedback sound / fixed loud / fixed medium volume)
+**Result**: Feedback sound significantly improved "refreshing" over the medium volume; no significant differences in the other carbonation items. Motion-linked sound, however, felt significantly more **natural** than fixed-volume sound
+**Experiment 2**: Simulated the muffled sound of carbonated water in the mouth by lowering the pitch. 17 participants, 3 conditions (volume + pitch control / volume-only control / fixed loud)
+**Result**: No significant differences in the carbonation items. Controlled sound felt significantly more **natural** than fixed loud sound
 
 **Tech**: Arduino (UNO R4 WiFi), HC-SR04, MPU-6050, C++, OpenAL, WiFi
-</details>
 <br>
 
 # 💻 Code
@@ -143,6 +139,7 @@ Research code is not public, but I do share code from coursework and my study-ab
 | 2025.4 | Started the interactive BGM chatbot research |
 | 2025.8 | Started the carbonation device research (prototype 1 → 2) |
 | 2026.4–7 | Developed lightweight 2D emotion estimation |
+| 2026.6–12 | Hackathon project: "Oshi-Yell", a break-reminder app where your favorite character cheers you on during PC work |
 | **Next** | **Emotion-guided control**: monitor the estimated emotion and switch the BGM |
 - On my own, I also enjoy traveling solo abroad, e.g. hiking in China and a solo trip to Kota Kinabalu
 
