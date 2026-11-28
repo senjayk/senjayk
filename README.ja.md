@@ -62,10 +62,10 @@ flowchart LR
 ## 🧭 テキスト情動の2次元推定（Valence × Arousal）　`2026.4 – 2026.7`
 日本語テキストの感情を、Valence（快–不快）× Arousal（覚醒度）の2次元空間上で**軽量にリアルタイム推定**する手法。BGMチャットで「感情を追跡して、安定した状態へ誘導する」ための要素技術です。
 
-<p>
-  <img src="images/va-method.png" height="230" alt="提案手法">
-  <img src="images/va-k-correlation.png" height="230" alt="kと相関の関係">
-</p>
+| ① 手法 | ② kと相関の関係 |
+| :---: | :---: |
+| <img src="images/va-method.png" height="230" alt="提案手法"> | <img src="images/va-k-correlation.png" height="230" alt="kと相関の関係"> |
+| 入力文に近い辞書の上位k語のVA値を平均して、感情を推定する流れ | kを増やすと、Valence（青の実線）の相関は0.7前後まで上がるが、Arousal（赤の実線）は0付近のまま。採用したkは、Valenceが40、Arousalが9 |
 
 - **手法**：頻出語2000語の軽量辞書（NRC-VAD の VA 値 + 埋め込み）から、入力文に近い上位 k 語の VA を平均して推定
 - **評価**：10名による2次元UIでの人手評価との相関。Valence は r = 0.733（有意）、Arousal は r = 0.107（有意差なし）
