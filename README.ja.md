@@ -84,8 +84,11 @@ flowchart LR
 
 1. **1号機**（共著）：距離センサで測った距離に応じて炭酸音の音量を制御。音あり条件で全評価項目が有意に高い
 2. **課題**：コップを傾けると距離センサが下を向いて、測定が不安定になる
-3. **2号機**（自作・全行程担当）：傾きセンサ（MPU-6050）を追加して音響制御を作り直し。17名・3条件で評価
-4. **結果**：炭酸感の3項目は有意差なし。一方で、動作に連動した音は大音量固定より「自然さ」が有意に高かった。ピッチの追加効果は未確認で、改善版を検討中
+3. **2号機**（自作・全行程担当）：傾きセンサ（MPU-6050）を追加して音響制御を作り直し
+4. **実験1**：15名・3条件（フィードバック音 vs 固定大音量 vs 固定中音量）で評価
+5. **結果**：フィードバック音は中音量より「清涼感」が有意に向上、その他炭酸感に有意な差なし。一方で、動作に連動した音は固定音量より「自然さ」が有意に高かった。
+6. **実験2**：炭酸水を口に含んだときの「こもり」をピッチの低下で模擬。17名・3条件（ピッチ操作追加音 vs 音量のみ操作音 vs 固定大音量）
+7. **結果**：炭酸感指標の有意差なし。操作音は固定大音量より「自然さ」が有意に高かった。
 
 **Tech**: Arduino (UNO R4 WiFi), HC-SR04, MPU-6050, C++, OpenAL, WiFi
 </details>
@@ -97,7 +100,7 @@ flowchart LR
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/senjayk/singapore-study-abroad-projects">🇸🇬 Singapore Short-term Exchange</a></h3>
+      <h3><a href="https://github.com/senjayk/singapore-study-abroad-projects">✈ Singapore Short-term Exchange</a></h3>
       <a href="https://github.com/senjayk/singapore-study-abroad-projects"><img src="https://raw.githubusercontent.com/senjayk/singapore-study-abroad-projects/main/images/index.png" alt="Singaporeプロジェクトのトップ画面"></a>
       <a href="https://github.com/senjayk/singapore-study-abroad-projects"><img src="https://raw.githubusercontent.com/senjayk/singapore-study-abroad-projects/main/images/translate.png" alt="翻訳機能の画面"></a>
       <p>短期留学中に作った複数機能のアプリ。<b>アルゴリズムによる作曲</b>と<b>リアルタイム翻訳</b>のエンジンが入っています。</p>
@@ -120,7 +123,7 @@ flowchart LR
     <td width="50%" valign="top">
       <h3><a href="https://github.com/senjayk/3d-x3dom-assignment">🧊 3D Graphics Exploration</a></h3>
       <a href="https://github.com/senjayk/3d-x3dom-assignment"><img src="https://raw.githubusercontent.com/senjayk/3d-x3dom-assignment/main/images/3d.gif" alt="3Dアニメーション"></a>
-      <p>インタラクティブな3D空間と動きのロジック。<b>X3DOM</b> によるアニメーション、<b>衝突判定</b>、空間レイアウト。</p>
+      <p>インタラクティブな3D空間と動きのロジック。<b>X3DOM</b> によるアニメーション、空間レイアウト。</p>
       <p><code>X3DOM</code> <code>JavaScript</code></p>
     </td>
   </tr>
