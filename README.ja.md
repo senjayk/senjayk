@@ -1,56 +1,141 @@
-[English](README.md) | **日本語**
+**日本語** | [English](README.en.md)
 
 # Hi there 👋
 
 感性工学・HCI を専攻している情報系の大学院生（修士1年）です。
 **人の状態をセンシング・推定して、体験をリアルタイムに変えるシステム**をつくっています。
-音楽・感情・マルチモーダルな感覚（聴覚×味覚）に関わる、ソフトウェアとハードウェアの両面からのインタラクション設計に興味があります。
 
-> This page is a summary of my research. Code is mostly not public; details are in my portfolio.
-> （研究の要約ページです。コードは基本的に非公開で、詳細はポートフォリオにまとめています。）
+音楽・感情・感覚（聴覚×味覚）に関わる、ソフトウェアとハードウェアの両面からのインタラクション設計に興味があります。
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
+![C++](https://img.shields.io/badge/C++-00599C?logo=cplusplus&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Arduino](https://img.shields.io/badge/Arduino-00979D?logo=arduino&logoColor=white)
+![OpenAI API](https://img.shields.io/badge/OpenAI_API-412991?logo=openai&logoColor=white)
+
+| 🎤 口頭発表 | 📄 論文 | 🧪 被験者実験 | 🔧 自作デバイス |
+| :---: | :---: | :---: | :---: |
+| **3** 件 | **1** 本（共著・査読付き） | **3** 件（n = 16 / 10 / 17） | **2** 台 |
+
+## 🗺 Research map
+
+3つの研究は、「人の状態を捉えて、体験をリアルタイムに変える」という軸でつながっています。
+
+```mermaid
+flowchart LR
+    subgraph L["言語・感情 → 音楽"]
+        A["🎵 インタラクティブBGMチャット<br/>2025.4〜"]
+        B["🧭 軽量VA感情推定<br/>2026.4〜7"]
+        C["🎯 感情誘導型BGM制御<br/>（次の一手）"]
+        A -->|"同調で否定的感情も増強？<br/>という課題が見えた"| B
+        B -->|"推定VAを監視して<br/>BGMを切り替える"| C
+        A --> C
+    end
+    subgraph S["センサ → 音 → 味覚体験"]
+        D["🥤 炭酸感増強デバイス<br/>2025.8〜"]
+    end
+```
 
 ## 🔬 Research
 
-### 🎵 Interactive BGM Chatbot　`2025.4 – ongoing`
-チャットの文章の印象に合わせて、BGMがリアルタイムに変化するチャットボット。「同質の原理」（感情に同調した音楽が心理的効果をもたらす）をもとに、不安感への影響を検討しています。
+> 研究コードは非公開です。ここでは、何をつくり、どう評価したかをまとめています。
+
+### 🎵 インタラクティブBGMチャットボット　`2025.4 – 継続中`
+チャットの文章の印象に合わせて、BGMがリアルタイムに変化するチャットボット。音楽療法の「同質の原理」（感情に同調した音楽が心理的効果をもたらす）をもとに、不安感への影響を検討しています。
+
+<p>
+  <img src="images/bgm-flow.png" height="230" alt="BGM生成の流れ">
+  <img src="images/bgm-similarity.png" height="230" alt="入力「楽しい」と印象語群の類似度">
+  <img src="images/bgm-stai.png" height="230" alt="条件別のΔSTAI（n=16）">
+</p>
 
 - **仕組み**：入力文の埋め込みベクトルと Hevner の印象語群との類似度から BGM パラメータを決め、MIDI をリアルタイム生成
-- **独自拡張**：LLM による感情の補完 / 和音遷移傾向の反映 / 入力変化時の転調処理
-- **評価**：16名で、インタラクティブBGMと一定BGMの2条件でチャット前後の状態不安（STAI）の変化を比較。どちらも不安は減少傾向、条件間に有意差なし。「心地よく落ち着けた」などの肯定的コメントあり
+- **独自拡張**：LLM による感情の補完 / 音楽理論に基づく和音遷移傾向 / 入力変化時の転調処理
+- **評価**：16名、インタラクティブBGM vs 一定BGM。チャット前後の状態不安（STAI）はどちらも減少傾向で、条件間に有意差なし。「心地よく落ち着けた」「話しやすかった」などの肯定的コメント
 - **Tech**: Python (FastAPI), JavaScript, mido, OpenAI API (text-embedding-3-small / gpt-4.1-mini)
-- ▶ [Demo video](https://youtu.be/dgbv-ngz_-w)
+- ▶ [デモ動画](https://youtu.be/dgbv-ngz_-w)
+
+### 🧭 テキスト情動の2次元推定（Valence × Arousal）　`2026.4 – 2026.7`
+日本語テキストの感情を、Valence（快–不快）× Arousal（覚醒度）の2次元空間上で**軽量にリアルタイム推定**する手法。BGMチャットで「感情を追跡して、安定した状態へ誘導する」ための要素技術です。
 
 <p>
-  <img src="images/bgm-flow.png" height="230" alt="BGM generation flow">
-  <img src="images/bgm-similarity.png" height="230" alt="Similarity to Hevner adjective groups (input: 楽しい)">
-  <img src="images/bgm-stai.png" height="230" alt="ΔSTAI by condition (n=16)">
+  <img src="images/va-method.png" height="230" alt="提案手法">
+  <img src="images/va-k-correlation.png" height="230" alt="kと相関の関係">
 </p>
 
-### 🧭 Text Emotion Estimation on a Valence–Arousal Plane　`2026.4 – 2026.7`
-日本語テキストの感情を、Valence（快–不快）× Arousal（覚醒度）の2次元空間上で**軽量にリアルタイム推定**する手法。BGMチャットの「感情を追跡して安定した状態へ誘導する」制御に向けた要素技術です。
-
-- **手法**：頻出語2000語の軽量辞書（NRC-VAD の VA 値 + 埋め込みベクトル）から、入力文に近い上位 k 語の VA を平均して推定
-- **評価**：大学生・院生10名による2次元UIでの人手評価との相関。Valence は r = 0.733（有意）、Arousal は r = 0.107（有意差なし。人手評価自体のばらつきが大きく、評価方法の見直しが課題）
+- **手法**：頻出語2000語の軽量辞書（NRC-VAD の VA 値 + 埋め込み）から、入力文に近い上位 k 語の VA を平均して推定
+- **評価**：10名による2次元UIでの人手評価との相関。Valence は r = 0.733（有意）、Arousal は r = 0.107（有意差なし）
+- **ふりかえり**：Arousal は人手評価自体のばらつきが大きく、評価方法の見直しが次の課題
 - **Tech**: Python, text-embedding-3-small, GoEmotions / NRC-VAD / WRIME
 
-<p>
-  <img src="images/va-method.png" height="230" alt="Proposed method">
-  <img src="images/va-k-correlation.png" height="230" alt="Correlation vs k">
-</p>
-
-### 🥤 Cup-type Device to Augment Carbonation　`2025.8 – ongoing`
+### 🥤 炭酸感増強コップ型デバイス　`2025.8 – 継続中`
 炭酸が弱まった飲料でも、**炭酸音のフィードバックで炭酸感を増強**できるかを調べるコップ型デバイス。
 
-- **1号機**（共著）：距離センサで測った距離に応じて炭酸音の音量を制御。音あり条件で全評価項目が有意に高い結果
-- **2号機**（自作）：1号機の課題（傾けると距離センサが不安定）を受け、傾きセンサを追加して音響制御を作り直し。17名・3条件で評価した結果、炭酸感の項目に有意差はなかったが、動作に連動した音は大音量固定より「自然さ」が高かった
-- **担当**：2号機は全行程（設計・実装・実験・分析）
-- **Tech**: Arduino (UNO R4 WiFi), HC-SR04, MPU-6050, C++, OpenAL, WiFi
-
 <p>
-  <img src="images/carbonation-prototype.jpg" height="260" alt="Prototype">
-  <img src="images/carbonation-setup.png" height="260" alt="Setup">
+  <img src="images/carbonation-prototype.jpg" height="260" alt="試作機">
+  <img src="images/carbonation-setup.png" height="260" alt="使用イメージ">
 </p>
-<img src="images/carbonation-pipeline.png" width="720" alt="System pipeline">
+<img src="images/carbonation-pipeline.png" width="720" alt="システム構成">
+
+<details>
+<summary><b>1号機 → 課題 → 2号機、の流れを見る</b></summary>
+
+1. **1号機**（共著）：距離センサで測った距離に応じて炭酸音の音量を制御。音あり条件で全評価項目が有意に高い
+2. **課題**：コップを傾けると距離センサが下を向いて、測定が不安定になる
+3. **2号機**（自作・全行程担当）：傾きセンサ（MPU-6050）を追加して音響制御を作り直し。17名・3条件で評価
+4. **結果**：炭酸感の3項目は有意差なし。一方で、動作に連動した音は大音量固定より「自然さ」が有意に高かった。ピッチの追加効果は未確認で、改善版を検討中
+
+**Tech**: Arduino (UNO R4 WiFi), HC-SR04, MPU-6050, C++, OpenAL, WiFi
+</details>
+
+## 💻 Code
+
+研究コードは非公開ですが、授業や短期留学でつくったコードは公開しています。画像やタイトルから、各リポジトリに飛べます。
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/senjayk/singapore-study-abroad-projects">🇸🇬 Singapore Short-term Exchange</a></h3>
+      <a href="https://github.com/senjayk/singapore-study-abroad-projects"><img src="https://raw.githubusercontent.com/senjayk/singapore-study-abroad-projects/main/images/index.png" alt="Singaporeプロジェクトのトップ画面"></a>
+      <a href="https://github.com/senjayk/singapore-study-abroad-projects"><img src="https://raw.githubusercontent.com/senjayk/singapore-study-abroad-projects/main/images/translate.png" alt="翻訳機能の画面"></a>
+      <p>短期留学中に作った複数機能のアプリ。<b>アルゴリズムによる作曲</b>と<b>リアルタイム翻訳</b>のエンジンが入っています。</p>
+      <p><code>HTML</code> <code>JavaScript</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/senjayk/hci-java-assignments">🎮 HCI Programming Collection</a></h3>
+      <a href="https://github.com/senjayk/hci-java-assignments"><img src="https://raw.githubusercontent.com/senjayk/hci-java-assignments/main/images/amidakuji.png" alt="あみだくじ"></a>
+      <p>ビジュアルなインタフェースとインタラクション設計の課題集。<b>あみだくじ</b>、<b>宝探し</b>、インタラクティブなGUIツールなど。</p>
+      <p><code>Java</code> <code>JavaFX</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/senjayk/genetic-algorithm-assignments">🧬 Genetic Algorithm Coursework</a></h3>
+      <p>進化計算で最適化問題を解く課題。<b>数分割問題</b>、<b>巡回セールスマン問題（TSP）</b>、<b>自動作曲</b>。</p>
+      <p><code>Python</code> <code>Jupyter Notebook</code></p>
+      <p><a href="https://github.com/senjayk/genetic-algorithm-assignments">→ リポジトリを見る</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/senjayk/3d-x3dom-assignment">🧊 3D Graphics Exploration</a></h3>
+      <a href="https://github.com/senjayk/3d-x3dom-assignment"><img src="https://raw.githubusercontent.com/senjayk/3d-x3dom-assignment/main/images/3d.gif" alt="3Dアニメーション"></a>
+      <p>インタラクティブな3D空間と動きのロジック。<b>X3DOM</b> によるアニメーション、<b>衝突判定</b>、空間レイアウト。</p>
+      <p><code>X3DOM</code> <code>JavaScript</code></p>
+    </td>
+  </tr>
+</table>
+
+## 🧭 Timeline
+
+| 時期 | できごと |
+| :-- | :-- |
+| 2025.4 | インタラクティブBGMチャットの研究を開始 |
+| 2025.8 | 炭酸感増強デバイスの研究を開始（1号機 → 2号機） |
+| 2026.3 | 日本感性工学会 春季大会で口頭発表（BGMチャットと不安感） |
+| 2026.4–7 | 軽量辞書による2次元感情推定を開発 |
+| 2026 | 日本感性工学会 大会、合同シンポジウムで口頭発表 / CISIM 2026 に共著の査読付き論文 |
+| **Next** | 推定した感情を監視して、BGMを切り替える**感情誘導型の制御**へ |
 
 ## 🎤 Presentations & Publications
 
@@ -59,27 +144,7 @@
 - 生命ソフトウェア・感性工房・而立の会 合同シンポジウム 2026 — 口頭発表（炭酸音フィードバック）
 - CISIM 2026 — 共著・査読付きフルペーパー（炭酸感増強デバイス 1号機）
 
-## 🛠 Skills & Tools
+## 🌏 Languages & Other
 
-- **Languages:** Python, Java, C++, JavaScript
-- **Web / Audio:** FastAPI, mido (MIDI), OpenAL
-- **Hardware:** Arduino (UNO R4 WiFi), distance / IMU sensors
-- **AI / NLP:** OpenAI API (embeddings, LLM), sentence-level emotion estimation
-- **Interests:** Music Technology, Affective Computing, Sensory Augmentation, Physical Computing
-
-## 📚 Coursework & Other Projects
-
-授業課題や短期留学で作ったものは、こちらにまとめています。
-
-- [Singapore Short-term Exchange Project](https://github.com/senjayk/singapore-study-abroad-projects) — アルゴリズム作曲 & リアルタイム翻訳アプリ
-- [HCI Programming Collection](https://github.com/senjayk/hci-java-assignments) — Java / JavaFX（あみだくじ、宝探し ほか）
-- [Genetic Algorithm Coursework](https://github.com/senjayk/genetic-algorithm-assignments) — 数分割問題・TSP・自動作曲（Python）
-- [3D Graphics Exploration](https://github.com/senjayk/3d-x3dom-assignment) — X3DOM によるアニメーション・衝突判定
-
-## 🌏 Languages
-
-Japanese (native) / Korean (conversational) / English (learning — focusing on technical communication)
-
-## 🎓 Other
-
+- 日本語（母語）/ 韓国語（日常会話）/ 英語（学習中）/ 中国語（学習中） 
 - 学部生向け実験科目の Teaching Assistant
