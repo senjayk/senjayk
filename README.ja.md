@@ -57,7 +57,7 @@ flowchart LR
 - **評価**：16名、インタラクティブBGM vs 一定BGM。チャット前後の状態不安（STAI）はどちらも減少傾向で、条件間に有意差なし。「心地よく落ち着けた」「話しやすかった」などの肯定的コメント
 - **Tech**: Python (FastAPI), JavaScript, mido, OpenAI API (text-embedding-3-small / gpt-4.1-mini)
 - ▶ [デモ動画](https://youtu.be/dgbv-ngz_-w)
-
+<br>
 
 ## 🧭 テキスト情動の2次元推定（Valence × Arousal）　`2026.4 – 2026.7`
 日本語テキストの感情を、Valence（快–不快）× Arousal（覚醒度）の2次元空間上で**軽量にリアルタイム推定**する手法。BGMチャットで「感情を追跡して、安定した状態へ誘導する」ための要素技術です。
@@ -71,7 +71,7 @@ flowchart LR
 - **評価**：10名による2次元UIでの人手評価との相関。Valence は r = 0.733（有意）、Arousal は r = 0.107（有意差なし）
 - **ふりかえり**：Arousal は人手評価自体のばらつきが大きく、評価方法の見直しが次の課題
 - **Tech**: Python, text-embedding-3-small, GoEmotions / NRC-VAD / WRIME
-
+<br>
 
 ## 🥤 炭酸感増強コップ型デバイス　`2025.8 – 継続中`
 炭酸が弱まった飲料でも、**炭酸音のフィードバックで炭酸感を増強**できるかを調べるコップ型デバイス。
@@ -95,6 +95,7 @@ flowchart LR
 
 **Tech**: Arduino (UNO R4 WiFi), HC-SR04, MPU-6050, C++, OpenAL, WiFi
 </details>
+<br>
 
 # 💻 Code
 
