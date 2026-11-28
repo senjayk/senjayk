@@ -19,7 +19,7 @@ I'm interested in interaction design around music, emotion, and the senses (hear
 | :---: | :---: | :---: | :---: |
 | **3** | **1** (co-authored, peer-reviewed) | **4** (n = 16 / 10 / 15 / 17) | **2** |
 
-## 🗺 Research map
+# 🗺 Research map
 
 My three projects share one theme: **capture a person's state, and change their experience in real time.**
 
@@ -38,11 +38,11 @@ flowchart LR
     end
 ```
 
-## 🔬 Research
+# 🔬 Research
 
 > Research code is not public. Here I summarize what I built and how I evaluated it.
 
-### 🎵 Interactive BGM Chatbot　`2025.4 – ongoing`
+## 🎵 Interactive BGM Chatbot　`2025.4 – ongoing`
 A chatbot whose background music changes in real time with the impression of the chat text. Based on the "iso principle" in music therapy (music that matches one's emotion has psychological effects), I examine its effect on anxiety.
 
 <p>
@@ -56,8 +56,9 @@ A chatbot whose background music changes in real time with the impression of the
 - **Evaluation**: 16 participants, interactive vs. constant BGM. State anxiety (STAI) decreased in both conditions with no significant difference between them; participants said it felt "comfortable and calming" and "easy to talk"
 - **Tech**: Python (FastAPI), JavaScript, mido, OpenAI API (text-embedding-3-small / gpt-4.1-mini)
 - ▶ [Demo video](https://youtu.be/dgbv-ngz_-w)
+<br>
 
-### 🧭 Text Emotion Estimation on a Valence–Arousal Plane　`2026.4 – 2026.7`
+## 🧭 Text Emotion Estimation on a Valence–Arousal Plane　`2026.4 – 2026.7`
 A **lightweight, real-time method** to estimate the emotion of Japanese text on a Valence (pleasant–unpleasant) × Arousal plane. It is a building block for steering the chatbot toward a calmer state by tracking the user's emotion.
 
 <p>
@@ -69,8 +70,9 @@ A **lightweight, real-time method** to estimate the emotion of Japanese text on 
 - **Evaluation**: Correlation with human ratings from 10 participants on a 2D rating UI. Valence r = 0.733 (significant); Arousal r = 0.107 (not significant)
 - **Takeaway**: Human ratings of Arousal varied a lot, so the evaluation design is the next thing to rethink
 - **Tech**: Python, text-embedding-3-small, GoEmotions / NRC-VAD / WRIME
+<br>
 
-### 🥤 Cup-type Device to Augment Carbonation　`2025.8 – ongoing`
+## 🥤 Cup-type Device to Augment Carbonation　`2025.8 – ongoing`
 A cup-type device that **enhances the perceived carbonation of a flat drink with carbonation sounds** played as feedback.
 
 <p>
@@ -92,8 +94,9 @@ A cup-type device that **enhances the perceived carbonation of a flat drink with
 
 **Tech**: Arduino (UNO R4 WiFi), HC-SR04, MPU-6050, C++, OpenAL, WiFi
 </details>
+<br>
 
-## 💻 Code
+# 💻 Code
 
 Research code is not public, but I do share code from coursework and my study-abroad program. Click an image or a title to open the repository.
 
@@ -129,18 +132,21 @@ Research code is not public, but I do share code from coursework and my study-ab
   </tr>
 </table>
 
-## 🧭 Timeline
+# 🧭 Timeline
 
 | When | What |
 | :-- | :-- |
+| 2023.3 | One-week exchange program with a university in Taiwan. Project: "How can we increase the number of people engaged with Kaohsiung?" |
+| 2023.6 | Joined the Fukuoka edition of the same project as a member of the Japanese side |
+| 2023.8 | 10-day summer school at a university in China: IT campus tours, company visits, cultural exchange |
+| 2025.2–3 | One-month internship in Singapore. At a local college-like university, built a translation app and a music-composition (BGM) app |
 | 2025.4 | Started the interactive BGM chatbot research |
 | 2025.8 | Started the carbonation device research (prototype 1 → 2) |
-| 2026.3 | Oral talk at the JSKE Spring Conference (BGM chatbot and anxiety) |
 | 2026.4–7 | Developed lightweight 2D emotion estimation |
-| 2026 | Oral talks at the JSKE Annual Conference and a joint symposium / co-authored peer-reviewed paper at CISIM 2026 |
 | **Next** | **Emotion-guided control**: monitor the estimated emotion and switch the BGM |
+- On my own, I also enjoy traveling solo abroad, e.g. hiking in China and a solo trip to Kota Kinabalu
 
-## 🎤 Presentations & Publications
+# 🎤 Presentations & Publications
 
 - The Japan Society of Kansei Engineering (JSKE), Spring Conference 2026 — oral (interactive BGM and anxiety)
 - JSKE Annual Conference 2026 — oral (lightweight 2D emotion estimation)
