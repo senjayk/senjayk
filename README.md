@@ -1,4 +1,4 @@
-**English** | [日本語](README.md)
+**English** | [日本語](README.ja.md)
 
 # Hi there 👋
 
@@ -17,7 +17,7 @@ I'm interested in interaction design around music, emotion, and the senses (hear
 
 | 🎤 Oral talks | 📄 Papers | 🧪 User studies | 🔧 Devices built |
 | :---: | :---: | :---: | :---: |
-| **3** | **1** (co-authored, peer-reviewed) | **3** (n = 16 / 10 / 17) | **2** |
+| **3** | **1** (co-authored, peer-reviewed) | **4** (n = 16 / 10 / 15 / 17) | **2** |
 
 ## 🗺 Research map
 
@@ -97,7 +97,7 @@ Research code is not public, but I do share code from coursework and my study-ab
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3><a href="https://github.com/senjayk/singapore-study-abroad-projects">🇸🇬 Singapore Short-term Exchange</a></h3>
+      <h3><a href="https://github.com/senjayk/singapore-study-abroad-projects">✈ Singapore Short-term Exchange</a></h3>
       <a href="https://github.com/senjayk/singapore-study-abroad-projects"><img src="https://raw.githubusercontent.com/senjayk/singapore-study-abroad-projects/main/images/index.png" alt="Home screen"></a>
       <a href="https://github.com/senjayk/singapore-study-abroad-projects"><img src="https://raw.githubusercontent.com/senjayk/singapore-study-abroad-projects/main/images/translate.png" alt="Translation screen"></a>
       <p>A multi-function app built during the exchange program, with <b>algorithmic music composition</b> and a <b>real-time translation</b> engine.</p>
