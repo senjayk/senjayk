@@ -46,6 +46,11 @@ flowchart LR
 ## 🎵 インタラクティブBGMチャットボット　`2025.4 – 継続中`
 チャットの文章の印象に合わせて、BGMがリアルタイムに変化するチャットボット。音楽療法の「同質の原理」（感情に同調した音楽が心理的効果をもたらす）をもとに、不安感への影響を検討しています。
 
+<a href="https://youtu.be/dgbv-ngz_-w"><img src="images/bgm-chat-ui.png" height="400" alt="BGM Chat Bot UI"></a>
+
+▶ [Demo video](https://youtu.be/dgbv-ngz_-w)
+<br><br>
+
 | ① 仕組み | ② 出力の例 | ③ 結果 |
 | :---: | :---: | :---: |
 | <img src="images/bgm-flow.png" height="200" alt="BGM生成の流れ"> | <img src="images/bgm-similarity.png" height="200" alt="入力「楽しい」と印象語群の類似度"> | <img src="images/bgm-stai.png" height="200" alt="条件別のΔSTAI（n=16）"> |
@@ -56,7 +61,6 @@ flowchart LR
 - **独自拡張**：LLM による感情の補完 / 音楽理論に基づく和音遷移傾向 / 入力変化時の転調処理
 - **評価**：16名、インタラクティブBGM vs 一定BGM。チャット前後の状態不安（STAI）はどちらも減少傾向で、条件間に有意差なし。「心地よく落ち着けた」「話しやすかった」などの肯定的コメント
 - **Tech**: Python (FastAPI), JavaScript, mido, OpenAI API (text-embedding-3-small / gpt-4.1-mini)
-- ▶ [デモ動画](https://youtu.be/dgbv-ngz_-w)
 <br>
 
 ## 🧭 テキスト情動の2次元推定（Valence × Arousal）　`2026.4 – 2026.7`
@@ -118,9 +122,9 @@ flowchart LR
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/senjayk/genetic-algorithm-assignments">🧬 Genetic Algorithm Coursework</a></h3>
+      <a href="https://github.com/senjayk/genetic-algorithm-assignments"><img src="https://raw.githubusercontent.com/senjayk/genetic-algorithm-assignments/main/images/ga_root.png" alt="tsp結果"></a>
       <p>進化計算で最適化問題を解く課題。<b>数分割問題</b>、<b>巡回セールスマン問題（TSP）</b>、<b>自動作曲</b>。</p>
       <p><code>Python</code> <code>Jupyter Notebook</code></p>
-      <p><a href="https://github.com/senjayk/genetic-algorithm-assignments">→ リポジトリを見る</a></p>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/senjayk/3d-x3dom-assignment">🧊 3D Graphics Exploration</a></h3>
