@@ -129,7 +129,7 @@ Research code is not public, but I do share code from coursework and my study-ab
     <td width="50%" valign="top">
       <h3><a href="https://github.com/senjayk/3d-x3dom-assignment">🧊 3D Graphics Exploration</a></h3>
       <a href="https://github.com/senjayk/3d-x3dom-assignment"><img src="https://raw.githubusercontent.com/senjayk/3d-x3dom-assignment/main/images/3d.gif" alt="3D animation"></a>
-      <p>Interactive 3D environments and movement logic: <b>X3DOM</b> animation, <b>collision detection</b>, and spatial layout.</p>
+      <p>Interactive 3D environments and movement logic: <b>X3DOM</b> animation and spatial layout.</p>
       <p><code>X3DOM</code> <code>JavaScript</code></p>
     </td>
   </tr>
@@ -146,7 +146,7 @@ Research code is not public, but I do share code from coursework and my study-ab
 | 2025.4 | Started the interactive BGM chatbot research |
 | 2025.8 | Started the carbonation device research (prototype 1 → 2) |
 | 2026.4–7 | Developed lightweight 2D emotion estimation |
-| 2026.6–12 | Hackathon project: "Oshi-Yell", a break-reminder app where your favorite character cheers you on during PC work |
+| 2026.6–12 | Hackathon project (Encouragement Award): "Oshi-Yell", a break-reminder app where your favorite character cheers you on during PC work |
 | **Next** | **Emotion-guided control**: monitor the estimated emotion and switch the BGM |
 - On my own, I also enjoy traveling solo abroad, e.g. hiking in China and a solo trip to Kota Kinabalu
 
